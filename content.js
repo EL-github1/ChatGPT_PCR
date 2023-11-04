@@ -3,7 +3,7 @@ let Jiajia = null;
 let btnSubmit = null;
 let textarea = null;
 let Edata = null;
-
+// editing test
 function createMyComponent() 
 {
     // Create a div element
