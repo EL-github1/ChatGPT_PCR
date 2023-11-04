@@ -47,24 +47,36 @@ function updateUI()
     alert("updateui");
     updatingUI = false;
 }
-function onDuoDeclare() 
-{
-    /* When the user clicks on the button, 
-toggle between hiding and showing the dropdown content 
-// function myFunction() {
-//     document.getElementById("myDropdown").classList.toggle("show");
-//   }
-    // window.onclick = function(event) {
-    //     if (!event.target.matches('.dropbtn')) {
-    //       var dropdowns = document.getElementsByClassName("dropdown-content");
-    //       var i;
-    //       for (i = 0; i < dropdowns.length; i++) {
-    //         var openDropdown = dropdowns[i];
-    //         if (openDropdown.classList.contains('show')) {
-    //           openDropdown.classList.remove('show');
-    //         }
-    // }
-    */
+function onDuoDeclare() {
+//////////////////////////////////////////////
+  //Get the textarea element by its id
+  textarea = getTextArea();
+  btnSubmit = getSubmitButton();
+    // Define the sentence you want to insert
+    const sentence = "I want you to act as a genome scientist. You will help me with the information for PCR primer design such as identifying the target organism and gene or identifying the DNA sequence. When the user inputs the target organism and gene/DNA sequence, you will put an @@ symbol at the beginning of the organism/gene/DNA sequence and at the end of the organism/gene/DNA sequence. Do not say anything related to or about the PCR after the user types out the target organism and gene or DNA sequence. If they are unsure of the organism or gene then ask for the DNA sequence. The same goes for the organism and gene. Also, please do not say anything about the @@ to the user"
+   
+    if(textarea)
+    {
+ 
+            // Set the textarea's value to the sentence
+    textarea.value = sentence;
+    // Trigger input event on the textarea to simulate user input
+    const inputEvent = new Event("input", { bubbles: true });
+    textarea.dispatchEvent(inputEvent);
+    
+    // // Trigger change event on the te1xtarea if needed
+    // const changeEvent = new Event("change", { bubbles: true });
+    // textArea.dispatchEvent(changeEvent);
+    
+    // Enable the button if it's disabled
+    
+       btnSubmit.disabled = false;
+    
+        // Trigger a click event on the button to simulate user clicking
+        btnSubmit.click();
+    }
+
+
 }
  
 
